@@ -1,0 +1,37 @@
+[build-system]
+requires = ["hatchling>=1.26"]
+build-backend = "hatchling.build"
+
+[project]
+name = "cubby"
+version = "0.1.0"
+description = "A hash map written in pure Python with swappable collision strategies, plus a command-line tool to look inside it."
+readme = "README.md"
+requires-python = ">=3.10"
+license = "MIT"
+license-files = ["LICENSE"]
+authors = [{ name = "Lucas Carreiro" }]
+keywords = ["hash-table", "hashmap", "data-structures", "robin-hood-hashing", "linear-probing", "separate-chaining"]
+classifiers = [
+    "Environment :: Console",
+    "Intended Audience :: Education",
+    "Programming Language :: Python :: 3",
+    "Topic :: Education",
+    "Topic :: Software Development :: Libraries :: Python Modules",
+]
+dependencies = [
+    "rich>=13",
+]
+
+[project.optional-dependencies]
+dev = ["pytest>=8"]
+
+[project.scripts]
+cubby = "cubby.cli:run"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/cubby"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-q"
